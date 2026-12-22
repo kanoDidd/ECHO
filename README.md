@@ -5,6 +5,7 @@
 <p align="center"><strong>Find the page. Replay how you got there.</strong></p>
 <p align="center">A local research library for Chromium browsers. No account, no backend, no build step.</p>
 <p align="center">
+  <a href="https://github.com/kanoDidd/ECHO/releases/download/v0.1.0/echo-0.1.0.zip">Download v0.1.0</a> ·
   <a href="#install">Install</a> ·
   <a href="#try-it-in-a-minute">Try the demo</a> ·
   <a href="#how-search-works">Search</a> ·
@@ -20,7 +21,7 @@ ECHO keeps the links you choose, your reason for saving them and any passages yo
 
 ## Install
 
-1. [Download the repository ZIP](https://github.com/kanoDidd/ECHO/archive/refs/heads/main.zip) and extract it to a folder you plan to keep.
+1. [Download the extension ZIP](https://github.com/kanoDidd/ECHO/releases/download/v0.1.0/echo-0.1.0.zip) and extract it to a folder you plan to keep.
 2. In Chrome, visit `chrome://extensions`. Enable **Developer mode** and choose **Load unpacked**.
 3. Select the extracted folder containing `manifest.json`. Pin **ECHO** in the extensions menu.
 4. Open a regular webpage and click ECHO. Save just the link, or choose **Use selection** or **Read article** and review the excerpt. Click **Save memory**.
@@ -71,6 +72,8 @@ Backups are unencrypted. Import validates the whole file, applies current URL ru
 - Browser-internal pages and some protected pages cannot provide excerpts. Built-in checks miss some sensitive content. Review what you save and read the [security notes](SECURITY.md).
 
 ## Develop
+
+[![Check ECHO](https://github.com/kanoDidd/ECHO/actions/workflows/check.yml/badge.svg)](https://github.com/kanoDidd/ECHO/actions/workflows/check.yml) · [Release notes](https://github.com/kanoDidd/ECHO/releases/tag/v0.1.0)
 
 Use Node.js 22+, Python 3.10+ and a local Chromium browser. There are no runtime packages to install.
 

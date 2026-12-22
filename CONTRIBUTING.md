@@ -9,7 +9,7 @@ python3 scripts/browser.py
 python3 scripts/package.py
 ```
 
-The browser test starts a server bound to loopback and runs Chrome or Chromium with a temporary profile. Set `CHROME_BIN` to the browser executable if necessary. The test writes and deletes fictional data inside that profile. The archive in `dist/` contains the extension and license only.
+The browser test starts a server bound to loopback and runs Chrome or Chromium with a temporary profile. The popup test uses the real form with a simulated active tab and scripting API. Set `CHROME_BIN` to the browser executable if necessary. The test writes and deletes fictional data inside that profile. The archive in `dist/` contains the extension and license only.
 
 For manual review, load the project root as an unpacked extension. The standalone dashboard is also available with `npm run preview` at http://127.0.0.1:8080. Its database is separate. Use a clean profile and fictional data.
 

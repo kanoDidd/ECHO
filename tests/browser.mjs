@@ -1,3 +1,4 @@
+import { testPopup } from './popup.mjs';
 // Run in a disposable, isolated localhost profile. Never use the extension origin.
 import { readPassage } from '../src/capture.mjs';
 import { all, clear, merge, setSettings, settings } from '../src/db.mjs';
@@ -76,6 +77,10 @@ async function exercise(){
   article.innerHTML='<input type="password">';
   assert(readPassage('article',500,location.href).error,'block password forms');
   assert(readPassage('article',500,'https://changed.test').error,'tab navigation guard');
+  await testPopup(assert,until);
+  const saved=await all();
+  assert(saved.length===1 && saved[0].excerpt==='Reviewed excerpt','popup writes to shared storage');
+  await clear();
   status.textContent='BROWSER_PASS';
 }
 exercise().catch(error=>{
