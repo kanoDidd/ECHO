@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.zip
+.DS_Store
+.env*
+*.log
+echo-backup*.json
+echo-trail*.json

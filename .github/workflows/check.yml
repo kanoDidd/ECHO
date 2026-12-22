@@ -1,0 +1,43 @@
+name: Check ECHO
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check
+      - run: npm test
+      - run: python3 scripts/browser.py
+      - run: python3 scripts/package.py
+  first-release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'kanoDidd/ECHO'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish the tested 0.1.0 archive once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(node -p "require('./manifest.json').version")" != "0.1.0" ]; then exit 0; fi
+          if gh release view v0.1.0 >/dev/null 2>&1; then exit 0; fi
+          python3 scripts/package.py
+          gh release create v0.1.0 dist/echo-0.1.0.zip --target "$GITHUB_SHA" \
+            --title "ECHO v0.1.0 · Research trails" --notes-file docs/release.md

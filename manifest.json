@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "ECHO — Research Memory",
+  "version": "0.1.0",
+  "description": "Capture deliberately. Rediscover, connect and replay your research trails offline.",
+  "permissions": ["activeTab", "scripting"],
+  "incognito": "not_allowed",
+  "action": {
+    "default_title": "Save a memory to ECHO",
+    "default_popup": "popup.html"
+  },
+  "icons": {"16": "assets/icon16.png", "32": "assets/icon32.png", "48": "assets/icon48.png", "128": "assets/icon128.png"},
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'"}
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Save to ECHO</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/popup.mjs"></script>
+</head>
+<body class="popup">
+  <header><div class="brand"><img src="assets/mark.svg" alt="">ECHO</div><button id="open">Library ↗</button></header>
+  <p id="status" role="status">Checking page…</p>
+  <form id="capture" hidden>
+    <label>Page title<input id="title" maxlength="240"></label>
+    <small id="url"></small>
+    <div class="actions"><button type="button" id="selection">Use selection</button><button type="button" id="article">Read article</button></div>
+    <label id="preview" hidden>Review excerpt<textarea id="excerpt" rows="5" maxlength="12000"></textarea></label>
+    <label>Why save this?<textarea id="note" rows="2" maxlength="2000" placeholder="Add a note…"></textarea></label>
+    <label>Trail<input id="trail" maxlength="80" placeholder="Leave blank for automatic grouping"></label>
+    <button class="primary" type="submit">Save memory</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>ECHO · Library</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><img src="assets/mark.svg" alt="">ECHO</div>
+      <nav aria-label="Views" id="nav"></nav>
+      <div id="pinned"></div>
+      <div class="foot"><button id="settings">Privacy & data</button><small id="local">Stored on this device</small></div>
+    </aside>
+    <main>
+      <header><div id="crumb"></div><div class="actions">
+        <button id="leave" hidden>Exit demo</button><button class="primary" id="new">＋ Add memory</button>
+      </div></header>
+      <section id="stage">
+        <h1 id="heading">Library</h1>
+        <div id="find">
+          <div class="search">
+            <span id="lens"></span>
+            <input type="search" id="query" maxlength="400" aria-label="Search memories" placeholder="What do you remember?">
+            <kbd>/</kbd>
+            <button id="expand" title="Suggest keywords with an already installed local model" hidden>Expand with AI</button>
+          </div>
+          <div id="filters" class="actions"></div>
+        </div>
+        <div id="content"></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="add">
+    <form id="entry">
+      <header><h2>Add memory</h2><button type="button" id="cancel" aria-label="Close">✕</button></header>
+      <label>Link<input name="url" type="url" placeholder="https://" required maxlength="4096"></label>
+      <label>Title<input name="title" maxlength="240" placeholder="Defaults to the domain"></label>
+      <label>Note<textarea name="note" rows="3" maxlength="2000" placeholder="Why did this matter?"></textarea></label>
+      <label>Excerpt<textarea name="excerpt" rows="3" maxlength="12000" placeholder="Paste a passage to index"></textarea></label>
+      <label>Trail<input name="trail" list="names" maxlength="80" placeholder="Leave blank to group by time"></label>
+      <datalist id="names"></datalist>
+      <label>Tags<input name="tags" maxlength="256" placeholder="Comma-separated"></label>
+      <small id="problem" role="alert"></small>
+      <button class="primary" type="submit">Save memory</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
