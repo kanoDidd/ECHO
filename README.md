@@ -5,6 +5,8 @@
 <p align="center"><strong>Find the page. Replay how you got there.</strong></p>
 <p align="center">A local research library for Chromium browsers. No account, no backend, no build step.</p>
 <p align="center">
+  <a href="https://echo-research-memory.vercel.app/demo/">Live demo</a> ·
+  <a href="https://echo-research-memory.vercel.app/#film">30-second tour</a> ·
   <a href="https://github.com/kanoDidd/ECHO/releases/download/v0.1.0/echo-0.1.0.zip">Download v0.1.0</a> ·
   <a href="#install">Install</a> ·
   <a href="#try-it-in-a-minute">Try the demo</a> ·
@@ -30,7 +32,7 @@ ECHO keeps the links you choose, your reason for saving them and any passages yo
 
 ## Try it in a minute
 
-Click **Library** in the popup. In an empty library, choose **Explore a sample library**. The sample data stays in memory and disappears on exit.
+[Open the live demo](https://echo-research-memory.vercel.app/demo/) without installing anything. To explore it locally, click **Library** in the popup. In an empty library, choose **Explore a sample library**. The sample data stays in memory and disappears on exit.
 
 - Press `/` and search for `colour`. See why ECHO matched a page that uses the spelling *color*.
 - Open **Color in motion**, then **Replay**. The trail advances through saved notes and passages without loading any external pages.
@@ -86,6 +88,10 @@ python3 scripts/package.py   # installable ZIP in dist/
 ```
 
 The preview has its own database. Toolbar capture requires loading the extension. See the [contribution guide](CONTRIBUTING.md) for the code map and manual checks.
+
+## Help test ECHO
+
+Try finding the lighting guide in the [demo](https://echo-research-memory.vercel.app/demo/). Can you get back to the other sources without knowing their titles? [Share what worked or where you got stuck](https://github.com/kanoDidd/ECHO/issues/new?template=feedback.md). Please use only sample data in public issues.
 
 ## Roadmap
 
